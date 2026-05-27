@@ -1,0 +1,9 @@
+flask==3.0.3
+flask-cors==4.0.1
+pydantic==2.7.1
+langchain-core==0.2.1
+langgraph==0.0.55
+langchain-community==0.2.1
+qdrant-client==1.9.1
+duckduckgo-search==6.1.7
+pymupdf==1.24.4

@@ -1,0 +1,48 @@
+# Python / Backend Dependencies & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.Python
+venv/
+ENV/
+env/
+
+# Node / React Frontend Dependencies
+node_modules/
+/frontend/dist
+/frontend/build
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Security, Tokens, and Core Environments
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.secret
+
+# Local Databases, Buffers, & Temporary Files
+bank_bot_storage.db
+
+# Keeps your temporary uploaded PDF parsing cache separate
+temp_uploads/
+
+# Keeps your local Qdrant Vector client storage index separate
+local_qdrant_storage/
+
+# Operating System Artifacts
+.DS_Store
+.DS_Store?
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
