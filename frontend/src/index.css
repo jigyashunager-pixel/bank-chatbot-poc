@@ -1,0 +1,13 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; }
+.app-container { display: flex; height: 100vh; }
+.main-screen { flex: 1; padding: 2rem; }
+.chatbot-sidebar { width: 380px; border-left: 1px solid #e5e7eb; background: white; display: flex; flex-direction: column; }
+.chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.msg { padding: 0.75rem; border-radius: 6px; max-width: 85%; }
+.msg.user { background: #2563eb; color: white; align-self: flex-end; }
+.msg.bot { background: #f3f4f6; color: #1f2937; align-self: flex-start; }
+.chat-input-area { padding: 1rem; border-top: 1px solid #e5e7eb; display: flex; flex-direction: column; gap: 0.5rem; }
+.input-row { display: flex; gap: 0.5rem; }
+input[type="text"] { flex: 1; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 4px; }
+button { background: #2563eb; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+.form-preview { background: #fef3c7; border: 1px solid #f59e0b; padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 4px; font-size: 0.85rem; }
