@@ -4,14 +4,16 @@ from flask_cors import CORS
 from langchain_core.messages import HumanMessage
 from agent import bot_app
 from qdrant_storage import index_pdf_document
+from database import SessionLocal
+from models import ActionModel
+from sqlalchemy.orm import joinedload
 
 app = Flask(__name__)
-# Update this section in your backend/app.py
 CORS(app, resources={
     r"/api/*": {
         "origins": [
             "http://localhost:5173",
-            "http://127.0.0.1:5173"  # 👈 Added this to match your browser's exact origin
+            "http://127.0.0.1:5173"  # browser's exact origin
         ],
         "methods": ["GET", "POST", "OPTIONS"],
         "allow_headers": ["Content-Type", "Authorization"]
@@ -74,6 +76,34 @@ def upload_file():
         return jsonify({"success": f"Successfully parsed '{file.filename}' and stored vectors in Qdrant."})
     
     return jsonify({"error": "Only PDF files supported for this basic proof-of-concept step."}), 400
+
+@app.route("/api/dashboard-data", methods=["GET"])
+def get_dashboard():
+    # spin up a dedicated transaction thread with Oracle
+    db = SessionLocal()
+    try:
+        actions = db.query(ActionModel).options(joinedload(ActionModel.variants)).all()
+
+        output_list = []
+        for action in actions:
+            for variant in action.variants:
+                output_list.append(
+                    {
+                        "action_id": action.action_id,
+                        "status": action.status,
+                        "variant_name": variant.variant_name,
+                        "category": variant.category
+                    }
+                )
+        
+        return jsonify(output_list)
+    
+    except Exception as e:
+        return jsonify({"error": f"Database transaction failed: {str(e)}"}), 500
+    
+    finally:
+        db.close()
+
 
 if __name__ == "__main__":
     app.run(port=5000, debug=True)
