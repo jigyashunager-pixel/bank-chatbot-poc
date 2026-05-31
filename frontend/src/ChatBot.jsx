@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+// 1. Add these two math-parsing imports at the top 👇
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css'; // Import the default math stylesheet for proper alignment
 
-// 1. Make sure pageContextObj is explicitly passed in as a prop here 👇
 export default function ChatBot({ pageContextObj }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -13,14 +18,12 @@ export default function ChatBot({ pageContextObj }) {
     setInput('');
 
     try {
-      // 2. We can now safely convert the structured data object into a string for Flask
       const res = await fetch('http://localhost:5000/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
           message: input, 
           session_id: 'user_1', 
-          // 👇 Stringify the object so Python can read it cleanly as text/JSON
           page_context: JSON.stringify(pageContextObj) 
         })
       });
@@ -52,34 +55,120 @@ export default function ChatBot({ pageContextObj }) {
   };
 
   return (
-    <div className="chatbot-sidebar">
-      <div style={{ padding: '1rem', background: '#1e3a8a', color: 'white', fontWeight: 'bold' }}>
-        🏛️ AV Platform Assistant
+    <div 
+      className="chatbot-fullview" 
+      style={{ 
+        width: '100%', 
+        height: '100%', 
+        display: 'flex', 
+        flexDirection: 'column',
+        background: '#f8fafc' 
+      }}
+    >
+      {/* 🟦 Chat Header Banner */}
+      <div style={{ padding: '1rem', background: '#1e3a8a', color: 'white', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <span>🏛️</span>
+        <span>AV Platform Assistant</span>
       </div>
-      <div className="chat-messages">
+      
+      {/* 💬 Chat Messages Stream Window */}
+      <div 
+        className="chat-messages" 
+        style={{ 
+          flexGrow: 1, 
+          overflowY: 'auto', 
+          padding: '1.5rem',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '1rem'
+        }}
+      >
         {messages.map((m, i) => (
-          <div key={i} className={`msg ${m.sender}`}>{m.text}</div>
+          <div 
+            key={i} 
+            className={`msg ${m.sender}`}
+            style={{
+              alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
+              background: m.sender === 'user' ? '#3b82f6' : '#e2e8f0',
+              color: m.sender === 'user' ? 'white' : '#1e293b',
+              padding: '0.75rem 1rem',
+              borderRadius: '8px',
+              maxWidth: '70%',
+              boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+            }}
+          >
+            {m.sender === 'user' ? (
+              <span style={{ whiteSpace: 'pre-wrap' }}>{m.text}</span>
+            ) : (
+              <div className="markdown-render-target">
+                {/* 2. UPDATE THE WRAPPER COMPONENTS WITH MATH PLUGINS HERE 👇 */}
+                <ReactMarkdown 
+                  remarkPlugins={[remarkGfm, remarkMath]} 
+                  rehypePlugins={[rehypeKatex]}
+                >
+                  {m.text}
+                </ReactMarkdown>
+              </div>
+            )}
+          </div>
         ))}
       </div>
       
-      <div className="chat-input-area">
+      {/* 📥 Input Control Tray Footer */}
+      <div 
+        className="chat-input-area"
+        style={{ 
+          padding: '1.5rem', 
+          background: 'white', 
+          borderTop: '1px solid #e2e8f0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.75rem'
+        }}
+      >
         {formStatus.active && (
-          <div className="form-preview">
+          <div style={{ padding: '0.75rem', background: '#fef3c7', borderLeft: '4px solid #f59e0b', borderRadius: '4px', fontSize: '0.9rem', color: '#78350f' }}>
             📋 <b>Variant Form Status:</b><br />
-            Action ID: {formStatus.id || 'Waiting...'} <br />
-            Category: {formStatus.cat || 'Waiting...'}
+            Action ID: <code>{formStatus.id || 'Waiting...'}</code> <br />
+            Category: <b>{formStatus.cat || 'Waiting...'}</b>
           </div>
         )}
-        <input type="file" accept=".pdf" onChange={handleFileUpload} style={{ fontSize: '0.8rem' }} />
-        <div className="input-row">
+        
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <input type="file" accept=".pdf" onChange={handleFileUpload} style={{ fontSize: '0.85rem', color: '#64748b' }} />
+        </div>
+
+        <div className="input-row" style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
           <input 
             type="text" 
             placeholder="Ask about visible AV data rows..." 
             value={input} 
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleSend()}
+            style={{ 
+              flexGrow: 1, 
+              padding: '0.75rem 1rem', 
+              borderRadius: '6px', 
+              border: '1px solid #cbd5e1',
+              outline: 'none',
+              fontSize: '1rem'
+            }}
           />
-          <button onClick={handleSend}>Send</button>
+          <button 
+            onClick={handleSend}
+            style={{
+              background: '#2563eb',
+              color: 'white',
+              border: 'none',
+              padding: '0.75rem 1.75rem',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontWeight: 'bold',
+              fontSize: '1rem'
+            }}
+          >
+            Send
+          </button>
         </div>
       </div>
     </div>
