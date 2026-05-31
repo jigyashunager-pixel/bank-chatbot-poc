@@ -7,6 +7,7 @@ __pycache__/
 venv/
 ENV/
 env/
+myenv/
 
 # Node / React Frontend Dependencies
 node_modules/

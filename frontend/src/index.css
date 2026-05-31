@@ -11,3 +11,34 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; }
 input[type="text"] { flex: 1; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 4px; }
 button { background: #2563eb; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
 .form-preview { background: #fef3c7; border: 1px solid #f59e0b; padding: 0.75rem; margin-bottom: 0.5rem; border-radius: 4px; font-size: 0.85rem; }
+
+
+/* Add this to your global CSS stylesheet */
+.markdown-render-target table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+.markdown-render-target th, 
+.markdown-render-target td {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.markdown-render-target th {
+  background: #f1f5f9;
+  font-weight: bold;
+}
+
+.markdown-render-target ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+.markdown-render-target li {
+  margin-bottom: 0.25rem;
+}
